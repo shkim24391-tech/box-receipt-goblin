@@ -1,0 +1,5 @@
+RECEIPT
+Merchant: 스타벅스 (Starbucks)
+Item: 아이스 아메리카노 Venti
+Date: 2026-12-26
+Total: ₩12,600

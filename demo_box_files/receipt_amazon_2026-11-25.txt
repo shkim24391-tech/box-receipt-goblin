@@ -1,0 +1,5 @@
+ORDER RECEIPT
+Merchant: Amazon.com
+Product: USB-C Hub 7-in-1
+Order date: 11/25/2026
+Total: $129.99

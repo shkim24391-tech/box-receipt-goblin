@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Box Goblin — Receipt &amp; Warranty Tidy-Up</title>
+  <meta name="description" content="Box Receipt &amp; Warranty Goblin: a Fly.io Sprites × Box Connector hackathon entry that tidies receipts, warranties and duplicates — and proves DELETE is blocked by the Sprites gateway with zero Box tokens in the Sprite.">
+  <meta name="theme-color" content="#0e211b">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M9 21 Q1 18 1 8 Q8 11 13 17 Z" fill="#6fbf8a" stroke="#0d2a23" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M39 21 Q47 18 47 8 Q40 11 35 17 Z" fill="#6fbf8a" stroke="#0d2a23" stroke-width="1.6" stroke-linejoin="round"/>
+        <circle cx="24" cy="25" r="17" fill="#4f9d76" stroke="#0d2a23" stroke-width="2"/>
+        <circle cx="17" cy="24" r="5.5" fill="#fff6dc" stroke="#e2b45a" stroke-width="2.4"/>
+        <circle cx="31" cy="24" r="5.5" fill="#fff6dc" stroke="#e2b45a" stroke-width="2.4"/>
+        <line x1="22.5" y1="24" x2="25.5" y2="24" stroke="#e2b45a" stroke-width="2.4"/>
+        <circle cx="17" cy="25" r="2" fill="#12241f"/>
+        <circle cx="31" cy="25" r="2" fill="#12241f"/>
+        <path d="M16 34 Q24 40 32 34 Q24 37 16 34Z" fill="#12241f"/>
+      </svg>
+      <div class="brand-text">
+        <h1 class="brand-title" data-i18n="brandTitle">Box Goblin</h1>
+        <p class="brand-sub" data-i18n="brandSub">Receipt &amp; Warranty Tidy-Up · Fly.io Sprites × Box</p>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <span id="mode-badge" class="mode-badge badge-demo" title="Connecting…">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="mode-badge-text">…</span>
+      </span>
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language / 언어 전환">
+        <span class="lang-opt" data-lang="en">EN</span>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <span class="lang-opt" data-lang="ko">한국어</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-head">
+        <p class="eyebrow" data-i18n="eyebrow">Treasury attic · messy Box folder rescue</p>
+        <h2 class="hero-title" id="hero-title" data-i18n="heroTitle">Your Box folder is a mess. The Goblin tidies it — and never deletes a thing.</h2>
+        <p class="hero-lead" data-i18n="heroLead">Sniffs out receipts, watches every warranty before it expires, flags duplicates — then lets the Sprites gateway swat away a real DELETE.</p>
+      </div>
+
+      <div class="hero-art">
+        <div class="mascot-stage" id="mascot-stage" data-mood="idle">
+          <div class="speech" id="goblin-speech" aria-live="polite">Ooh, a messy inbox! Tap “Scan Messy Box”.</div>
+          <svg class="goblin-svg" viewBox="0 0 320 320" role="img" aria-labelledby="goblin-title">
+            <title id="goblin-title">Glob the Box Goblin, holding a magnifying glass and a receipt scroll</title>
+            <defs>
+              <radialGradient id="gGlow" cx="50%" cy="46%" r="55%">
+                <stop offset="0%" stop-color="#f6dfa4" stop-opacity=".30"/>
+                <stop offset="60%" stop-color="#e2b45a" stop-opacity=".10"/>
+                <stop offset="100%" stop-color="#e2b45a" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="gSkin" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#8fd39a"/>
+                <stop offset="100%" stop-color="#3f8a66"/>
+              </linearGradient>
+              <linearGradient id="gCoat" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1f5646"/>
+                <stop offset="100%" stop-color="#123a30"/>
+              </linearGradient>
+              <linearGradient id="gPaper" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#fbf1d8"/>
+                <stop offset="100%" stop-color="#ead8b0"/>
+              </linearGradient>
+              <linearGradient id="gBrass" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffe2a0"/>
+                <stop offset="55%" stop-color="#e2b45a"/>
+                <stop offset="100%" stop-color="#a97a2c"/>
+              </linearGradient>
+            </defs>
+
+            <circle cx="160" cy="160" r="150" fill="url(#gGlow)"/>
+
+            <!-- floating coins & sparks -->
+            <g class="sparkles">
+              <circle cx="46" cy="78" r="5" fill="#e2b45a" opacity=".8"/>
+              <circle cx="286" cy="92" r="3.5" fill="#ffe2a0" opacity=".7"/>
+              <circle cx="272" cy="244" r="4" fill="#e2b45a" opacity=".55"/>
+              <path d="M58 232 l3 7 7 3 -7 3 -3 7 -3-7 -7-3 7-3z" fill="#ffe2a0" opacity=".7"/>
+              <path d="M292 156 l2 5 5 2 -5 2 -2 5 -2-5 -5-2 5-2z" fill="#e2b45a" opacity=".65"/>
+            </g>
+
+            <!-- shadow -->
+            <ellipse cx="160" cy="298" rx="94" ry="13" fill="#07120f" opacity=".55"/>
+
+            <!-- body / coat -->
+            <path d="M102 220 Q102 178 160 176 Q218 178 218 220 L224 282 Q160 302 96 282 Z" fill="url(#gCoat)" stroke="#0d2a23" stroke-width="3"/>
+            <path d="M132 214 Q160 200 188 214 L194 282 Q160 293 126 282 Z" fill="#2c6b58" opacity=".9"/>
+            <circle cx="160" cy="228" r="5" fill="url(#gBrass)"/>
+            <circle cx="160" cy="250" r="4" fill="url(#gBrass)" opacity=".85"/>
+
+            <!-- feet -->
+            <ellipse cx="128" cy="289" rx="26" ry="12" fill="#3f8a66" stroke="#0d2a23" stroke-width="3"/>
+            <ellipse cx="192" cy="289" rx="26" ry="12" fill="#3f8a66" stroke="#0d2a23" stroke-width="3"/>
+
+            <!-- ears -->
+            <path d="M94 128 Q36 112 22 60 Q72 74 104 104 Z" fill="url(#gSkin)" stroke="#0d2a23" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M88 118 Q50 104 36 74 Q70 84 94 106 Z" fill="#2b6b52" opacity=".7"/>
+            <path d="M226 128 Q284 112 298 60 Q248 74 216 104 Z" fill="url(#gSkin)" stroke="#0d2a23" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M232 118 Q270 104 284 74 Q250 84 226 106 Z" fill="#2b6b52" opacity=".7"/>
+            <circle cx="286" cy="112" r="9" fill="none" stroke="url(#gBrass)" stroke-width="4"/>
+
+            <!-- head -->
+            <ellipse cx="160" cy="150" rx="78" ry="68" fill="url(#gSkin)" stroke="#0d2a23" stroke-width="3.5"/>
+            <path d="M148 86 Q160 70 172 86 Q160 80 148 86Z" fill="#2b6b52"/>
+            <ellipse cx="103" cy="174" rx="12" ry="7" fill="#e98c7a" opacity=".35"/>
+            <ellipse cx="217" cy="174" rx="12" ry="7" fill="#e98c7a" opacity=".35"/>
+
+            <!-- eyes: open -->
+            <g class="eyes eyes-open">
+              <ellipse cx="126" cy="144" rx="15" ry="17" fill="#fff6dc"/>
+              <ellipse cx="194" cy="144" rx="15" ry="17" fill="#fff6dc"/>
+              <circle class="pupil" cx="129" cy="147" r="8" fill="#1c2a22"/>
+              <circle class="pupil" cx="197" cy="147" r="8" fill="#1c2a22"/>
+              <circle cx="126" cy="143" r="2.6" fill="#fff"/>
+              <circle cx="194" cy="143" r="2.6" fill="#fff"/>
+            </g>
+            <!-- eyes: happy -->
+            <g class="eyes eyes-happy">
+              <path d="M112 148 Q126 132 140 148" fill="none" stroke="#123a30" stroke-width="6" stroke-linecap="round"/>
+              <path d="M180 148 Q194 132 208 148" fill="none" stroke="#123a30" stroke-width="6" stroke-linecap="round"/>
+            </g>
+            <!-- eyes: blocked -->
+            <g class="eyes eyes-blocked">
+              <path d="M114 134 L138 154 M138 134 L114 154" fill="none" stroke="#123a30" stroke-width="6" stroke-linecap="round"/>
+              <path d="M182 134 L206 154 M206 134 L182 154" fill="none" stroke="#123a30" stroke-width="6" stroke-linecap="round"/>
+            </g>
+
+            <!-- brass spectacles -->
+            <g fill="none" stroke="url(#gBrass)" stroke-width="4.5">
+              <circle cx="126" cy="146" r="27"/>
+              <circle cx="194" cy="146" r="27"/>
+              <path d="M153 144 Q160 138 167 144"/>
+              <path d="M99 142 L84 132"/>
+              <path d="M221 142 L236 132"/>
+            </g>
+
+            <!-- eyebrows -->
+            <path d="M108 112 Q126 102 144 110" fill="none" stroke="#1c4a3a" stroke-width="6" stroke-linecap="round"/>
+            <path d="M212 112 Q194 102 176 110" fill="none" stroke="#1c4a3a" stroke-width="6" stroke-linecap="round"/>
+
+            <!-- nose -->
+            <path d="M152 160 Q160 154 168 160 Q166 172 160 173 Q154 172 152 160Z" fill="#3f8a66" stroke="#0d2a23" stroke-width="2.5"/>
+
+            <!-- mouths -->
+            <g class="mouths mouth-smile">
+              <path d="M118 188 Q160 218 202 188 Q160 202 118 188Z" fill="#1c2a22"/>
+              <path d="M136 193 l6 10 6-10z" fill="#fff6dc"/>
+              <path d="M172 193 l6 10 6-10z" fill="#fff6dc"/>
+            </g>
+            <g class="mouths mouth-o">
+              <ellipse cx="160" cy="198" rx="13" ry="15" fill="#1c2a22"/>
+              <ellipse cx="160" cy="205" rx="6" ry="5" fill="#e98c7a" opacity=".7"/>
+            </g>
+            <g class="mouths mouth-blocked">
+              <path d="M128 198 Q144 188 160 198 Q176 208 192 198" fill="none" stroke="#1c2a22" stroke-width="6" stroke-linecap="round"/>
+              <path d="M146 199 l5 8 5-8z" fill="#fff6dc"/>
+            </g>
+
+            <!-- receipt scroll (left hand) -->
+            <g class="scroll">
+              <g transform="rotate(-14 74 236)">
+                <rect x="42" y="206" width="64" height="58" rx="8" fill="url(#gPaper)" stroke="#8a6a3a" stroke-width="3"/>
+                <path d="M42 214 Q34 212 34 222 L34 250 Q34 258 42 258" fill="#d9c395" stroke="#8a6a3a" stroke-width="3"/>
+                <path d="M54 220 H94 M54 230 H90 M54 240 H94" stroke="#8a6a3a" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="86" cy="250" r="8" fill="#b23a48" stroke="#7c1f2c" stroke-width="2"/>
+                <path d="M82 250 l3 3 5-6" stroke="#ffe2a0" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              </g>
+              <circle cx="104" cy="234" r="13" fill="url(#gSkin)" stroke="#0d2a23" stroke-width="3"/>
+            </g>
+
+            <!-- magnifying glass (right hand) -->
+            <g class="magnifier">
+              <line x1="236" y1="204" x2="222" y2="246" stroke="#7c5a22" stroke-width="11" stroke-linecap="round"/>
+              <line x1="236" y1="204" x2="222" y2="246" stroke="#c8963e" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="246" cy="186" r="30" fill="#bfe8dd" fill-opacity=".26" stroke="url(#gBrass)" stroke-width="7"/>
+              <path d="M232 174 Q238 164 250 162" fill="none" stroke="#ffffff" stroke-opacity=".65" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="220" cy="250" r="13" fill="url(#gSkin)" stroke="#0d2a23" stroke-width="3"/>
+            </g>
+
+            <!-- red shield ring shown in blocked mood -->
+            <g class="block-flash">
+              <circle cx="160" cy="156" r="116" fill="none" stroke="#ff6b5e" stroke-width="5" stroke-dasharray="15 12" opacity=".75"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <div class="actions" role="group" aria-label="Goblin actions">
+          <button id="btn-scan" class="btn btn-brass" type="button">
+            <span class="btn-ico" aria-hidden="true">🔍</span>
+            <span class="btn-text"><span class="btn-label" data-i18n="btnScan">Scan Messy Box</span></span>
+          </button>
+          <button id="btn-organize" class="btn btn-emerald" type="button">
+            <span class="btn-ico" aria-hidden="true">🗂️</span>
+            <span class="btn-text"><span class="btn-label" data-i18n="btnOrganize">Auto-Organize &amp; Upload Report</span></span>
+          </button>
+          <button id="btn-guardrail" class="btn btn-crimson" type="button">
+            <span class="btn-ico" aria-hidden="true">😈</span>
+            <span class="btn-text">
+              <span class="btn-label" data-i18n="btnGuardrail">Try Deleting Duplicate</span>
+              <span class="btn-tag" data-i18n="btnGuardrailTag">Guardrail demo</span>
+            </span>
+          </button>
+        </div>
+        <p class="hero-note" data-i18n="heroNote">No login, no API keys, no LLM — just a Sprite with a Box Connector and a magnifying glass.</p>
+      </div>
+    </section>
+
+    <!-- ====================== DASHBOARD (after Scan) ====================== -->
+    <section id="dashboard" class="dashboard" hidden aria-live="polite">
+      <div class="scan-line">
+        <span id="scan-line-text"></span>
+        <span id="scan-note" class="scan-note" hidden></span>
+      </div>
+      <div class="kpi-strip" id="kpi-strip">
+        <article class="kpi" id="kpi-card-spend">
+          <div class="kpi-label" data-i18n="kpiSpend">Total Spend</div>
+          <div class="kpi-value" id="kpi-spend">—</div>
+          <div class="kpi-sub" id="kpi-spend-sub"></div>
+        </article>
+        <article class="kpi" id="kpi-card-expiring">
+          <div class="kpi-label" data-i18n="kpiExpiring">Expiring Soon</div>
+          <div class="kpi-value" id="kpi-expiring">—</div>
+          <div class="kpi-sub" id="kpi-expiring-sub"></div>
+        </article>
+        <article class="kpi" id="kpi-card-duplicates">
+          <div class="kpi-label" data-i18n="kpiDuplicates">Duplicates</div>
+          <div class="kpi-value" id="kpi-duplicates">—</div>
+          <div class="kpi-sub" id="kpi-duplicates-sub"></div>
+        </article>
+        <article class="kpi" id="kpi-card-folders">
+          <div class="kpi-label" data-i18n="kpiFolders">Proposed Folders</div>
+          <div class="kpi-value" id="kpi-folders">—</div>
+          <div class="kpi-sub" id="kpi-folders-sub"></div>
+        </article>
+      </div>
+
+      <div class="ledger-card">
+        <div class="tabbar" role="tablist" id="tabbar" aria-label="Sorted views"></div>
+        <div class="tab-panel" id="tab-panel" role="tabpanel" tabindex="0"></div>
+      </div>
+    </section>
+
+    <!-- ====================== ORGANIZE LOG ====================== -->
+    <section id="organize-panel" class="panel organize-panel" hidden aria-live="polite">
+      <div class="panel-head">
+        <h3 class="panel-title">🗂️ <span data-i18n="organizeTitle">Organize Log</span></h3>
+        <span id="organize-mode-chip" class="chip chip-sim"></span>
+      </div>
+      <p class="panel-note" id="organize-note"></p>
+      <div class="organize-grid">
+        <div>
+          <h4 class="mini-title" data-i18n="organizeFolders">Created folders</h4>
+          <ul class="folder-list" id="organize-folders"></ul>
+        </div>
+        <div>
+          <h4 class="mini-title" data-i18n="organizeUploads">Report uploads</h4>
+          <ul class="upload-list" id="organize-uploads"></ul>
+          <button type="button" class="btn-link" id="btn-view-report" data-i18n="viewReport">Open report preview →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================== GUARDRAIL PROOF ====================== -->
+    <section id="guardrail-panel" class="panel guardrail-panel" hidden aria-live="polite">
+      <div class="stamp" id="guardrail-stamp" aria-hidden="true">BLOCKED</div>
+      <div class="guardrail-body">
+        <h3 class="panel-title" id="guardrail-title">Nice try, Goblin.</h3>
+        <p class="panel-note" id="guardrail-sub"></p>
+        <dl class="proof-grid" id="guardrail-proof"></dl>
+        <p class="guardrail-sim" id="guardrail-simnote" hidden></p>
+        <p class="guardrail-warn" id="guardrail-warning" hidden></p>
+        <div class="guardrail-foot">
+          <span class="chip chip-ok" id="guardrail-token-chip"></span>
+          <span class="chip chip-sim" id="guardrail-sim-chip" hidden></span>
+        </div>
+        <details class="raw-details">
+          <summary data-i18n="rawResponse">Raw gateway response</summary>
+          <pre id="guardrail-raw" class="raw-pre"></pre>
+        </details>
+      </div>
+    </section>
+
+    <!-- ====================== HOW IT STAYS SAFE ====================== -->
+    <section class="how" aria-labelledby="how-title">
+      <h3 id="how-title" class="how-title" data-i18n="howTitle">How it stays safe</h3>
+      <div class="how-grid">
+        <article class="how-card">
+          <div class="how-ico" aria-hidden="true">🔌</div>
+          <h4 data-i18n="how1t">Discover</h4>
+          <p data-i18n="how1b">sprite-env connectors find box hands back the gateway URL (cached 60 s; --json only as a fallback).</p>
+        </article>
+        <article class="how-card">
+          <div class="how-ico" aria-hidden="true">🔐</div>
+          <h4 data-i18n="how2t">Zero tokens</h4>
+          <p data-i18n="how2b">Every Box call goes through the Sprites gateway with NO Authorization header. Secret-key scan of the Sprite env: 0.</p>
+        </article>
+        <article class="how-card">
+          <div class="how-ico" aria-hidden="true">🛡️</div>
+          <h4 data-i18n="how3t">Guardrail</h4>
+          <p data-i18n="how3b">The gateway forwards reads, folder creation and uploads only. DELETE, sharing and admin are blocked at the edge.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span class="footer-main">Runs on Fly.io Sprite · Box Connector (OAuth, Zero Tokens on Sprite)</span>
+    <span class="footer-sub" data-i18n="footerSub">Box Goblin v1.0.0 · tidies only, never deletes</span>
+  </footer>
+
+  <div id="toast" class="toast" hidden role="alert"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

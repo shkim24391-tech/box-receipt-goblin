@@ -1,0 +1,1019 @@
+{
+  "when": "2026-12-28 21:17:25",
+  "base_url": "http://127.0.0.1:8080",
+  "total_checks": 147,
+  "passed": 147,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "server started on 127.0.0.1:8080 (demo mode)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "GET /api/health -> 200 ok",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "health.mode == demo (no connector locally)",
+      "ok": true,
+      "detail": "demo"
+    },
+    {
+      "name": "health.connector == box",
+      "ok": true,
+      "detail": "box"
+    },
+    {
+      "name": "health.connector_status == unavailable",
+      "ok": true,
+      "detail": "unavailable"
+    },
+    {
+      "name": "health.connector_how is null without a Sprite",
+      "ok": true,
+      "detail": "None"
+    },
+    {
+      "name": "health.token_in_sprite is False",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "health.env_token_keys_found == 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "health.as_of == 2026-12-28",
+      "ok": true,
+      "detail": "2026-12-28"
+    },
+    {
+      "name": "GET /api/inbox -> 200 demo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "demo inbox has 15 messy items",
+      "ok": true,
+      "detail": "15"
+    },
+    {
+      "name": "demo inbox note mentions Sample Inbox",
+      "ok": true,
+      "detail": "No Box connector reachable here — sprite-env not found (outside a Sprite). Showing the Sample Inbox (demo)."
+    },
+    {
+      "name": "inbox items never expose raw text field",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "POST /api/scan -> 200 demo",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "scan: 15 items, categories 5/4/2/2/2",
+      "ok": true,
+      "detail": "{'Receipts': 5, 'Warranties': 4, 'Manuals': 2, 'Duplicates': 2, 'Review': 2}"
+    },
+    {
+      "name": "scan: spend KRW 281,700 + USD 129.99",
+      "ok": true,
+      "detail": "{'KRW': 281700, 'USD': 129.99}"
+    },
+    {
+      "name": "scan: expiring_soon 2, expired 1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "scan: duplicates 2, oversized 1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "scan: reclaimable 431,882,520 bytes",
+      "ok": true,
+      "detail": "431882520"
+    },
+    {
+      "name": "scan: 5 proposed folders",
+      "ok": true,
+      "detail": "['Goblin_Sorted/2025/Warranties', 'Goblin_Sorted/2026/Receipts', 'Goblin_Sorted/2026/Warranties', 'Goblin_Sorted/Manuals', 'Goblin_Sorted/Review_Duplicates']"
+    },
+    {
+      "name": "scan: token_in_sprite False",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "scan as_of override: expiring_soon 0, expired 3",
+      "ok": true,
+      "detail": "{'expiring_soon': 0, 'expired': 3, 'ok': 9, 'duplicate': 2, 'oversized': 1}"
+    },
+    {
+      "name": "POST /api/organize -> 200 simulated demo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "organize: 8 folders simulated",
+      "ok": true,
+      "detail": "['Goblin_Sorted', 'Goblin_Sorted/2025', 'Goblin_Sorted/2026', 'Goblin_Sorted/Manuals', 'Goblin_Sorted/Review_Duplicates', 'Goblin_Sorted/2025/Warranties', 'Goblin_Sorted/2026/Receipts', 'Goblin_Sorted/2026/Warranties']"
+    },
+    {
+      "name": "organize: 2 uploads simulated ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "organize: returns markdown dossier",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "organize: returns ledger JSON with 15 items",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "POST /api/test-delete-guardrail -> 200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guardrail: simulated demo 403 blocked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guardrail: real DELETE path for the duplicate",
+      "ok": true,
+      "detail": "{'method': 'DELETE', 'path': '/2.0/files/demo-012', 'authorization_header_sent': False}"
+    },
+    {
+      "name": "guardrail: NO Authorization header sent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guardrail: file still exists (untouched)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guardrail: token_in_sprite False / 0 keys",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guardrail: body excerpt says blocked_by_sprites_gateway",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "GET /api/report/markdown -> 200 text/markdown",
+      "ok": true,
+      "detail": "text/markdown; charset=utf-8"
+    },
+    {
+      "name": "markdown has all dossier sections",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "markdown includes blocked DELETE proof",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "GET /api/report/json -> 200 valid ledger",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "POST /api/scan bad JSON -> 400",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "name": "[mobile] brand title shows Box Goblin",
+      "ok": true,
+      "detail": "Box Goblin"
+    },
+    {
+      "name": "[mobile] html lang defaults to en",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] badge shows DEMO · Sample Inbox with demo style",
+      "ok": true,
+      "detail": "mode-badge badge-demo"
+    },
+    {
+      "name": "[mobile] action button btn-scan visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] action button btn-organize visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] action button btn-guardrail visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] footer has Sprite + Box Connector line",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] dashboard hidden before scan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] speech bubble greets",
+      "ok": true,
+      "detail": "Ooh, a messy inbox! Tap “Scan Messy Box”."
+    },
+    {
+      "name": "[mobile] no horizontal overflow (hero)",
+      "ok": true,
+      "detail": "{\"vw\": 390, \"clientWidth\": 390, \"scrollWidth\": 390, \"bodyScrollWidth\": 390, \"offenderCount\": 0, \"offenders\": []}"
+    },
+    {
+      "name": "[mobile] KPI Total Spend ₩281,700 + $129.99",
+      "ok": true,
+      "detail": "₩281,700 + $129.99"
+    },
+    {
+      "name": "[mobile] KPI Expiring Soon = 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] KPI Duplicates = 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] KPI Proposed Folders = 5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] receipt tab active with 5 rows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] receipts include starbucks + coupang",
+      "ok": true,
+      "detail": "['receipt_starbucks_2026-12-25.txt', 'receipt_baemin_2026-12-22.txt', 'receipt_coupang_2026-12-18.txt', 'receipt_emart_2026-12-07.json', 'receipt_amazon_2026-11-24.txt']"
+    },
+    {
+      "name": "[mobile] mascot is happy after scan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] no horizontal overflow (dashboard)",
+      "ok": true,
+      "detail": "{\"vw\": 390, \"clientWidth\": 390, \"scrollWidth\": 390, \"bodyScrollWidth\": 390, \"offenderCount\": 0, \"offenders\": []}"
+    },
+    {
+      "name": "[mobile] warranties tab has 4 rows, expired LG first",
+      "ok": true,
+      "detail": "['warranty_lg_aircon_expired.txt', 'warranty_samsung_tv_expires_2027-01-09.md', 'warranty_dyson_vacuum_12months.txt', 'warranty_apple_macbook_2026-08-10.txt']"
+    },
+    {
+      "name": "[mobile] warranty chips show expired 40d + 12d left",
+      "ok": true,
+      "detail": "warranty_lg_aircon_expired.txt | LG전자 (LG Electronics) · 휘센 벽걸이 에어컨 10평 | 2026-11-18 | bought 2025-11-23 | 🔴 expired 40d ago | Goblin_Sorted/2025/Warranties | warranty_samsung_tv_expires_2027-01-09.md | 삼성전자 (Samsung) · "
+    },
+    {
+      "name": "[mobile] duplicates tab shows copy-of originals",
+      "ok": true,
+      "detail": "receipt_emart_2026-12-07 (1).json | copy of receipt_emart_2026-12-07.json | 165 B | JSON | 👯 duplicate | Goblin_Sorted/Review_Duplicates | receipt_starbucks_2026-12-25_copy.txt | copy of receipt_starbucks_2026-12-25.txt "
+    },
+    {
+      "name": "[mobile] review tab flags oversized zip + screenshot",
+      "ok": true,
+      "detail": "family_trip_video_final.zip | over 50 MiB — Box upload cap | 411.9 MB | ZIP | 🐘 oversized | Goblin_Sorted/Review_Duplicates | IMG_20261226_0042.png | unrecognized file — human review | 2.4 MB | PNG | 👀 needs review | Gob"
+    },
+    {
+      "name": "[mobile] manuals tab shows 2 manuals",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] report preview shows markdown dossier",
+      "ok": true,
+      "detail": "# 🧾 Box Goblin Dossier — 영수증·보증서 대청소 보고서\n\n> **Mode / 모드:** `demo` · **Source / 출처:** `demo` (folder `0`)\n> **Generated /"
+    },
+    {
+      "name": "[mobile] report has download links for both files",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] no horizontal overflow (report)",
+      "ok": true,
+      "detail": "{\"vw\": 390, \"clientWidth\": 390, \"scrollWidth\": 390, \"bodyScrollWidth\": 390, \"offenderCount\": 0, \"offenders\": []}"
+    },
+    {
+      "name": "[mobile] JSON report view shows ledger",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] organize log lists Goblin_Sorted paths",
+      "ok": true,
+      "detail": "🗂️ Organize Log | DEMO · simulated |  | Demo mode — folder creation and uploads are simulated. Connect a Box account for real Goblin_Sorted folders and report uploads. |  | CREATED FOLDERS | Goblin_So"
+    },
+    {
+      "name": "[mobile] organize log shows simulated folders + uploads",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] organize mode chip is DEMO · simulated",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] no horizontal overflow (organize)",
+      "ok": true,
+      "detail": "{\"vw\": 390, \"clientWidth\": 390, \"scrollWidth\": 390, \"bodyScrollWidth\": 390, \"offenderCount\": 0, \"offenders\": []}"
+    },
+    {
+      "name": "[mobile] guardrail stamp says BLOCKED",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] guardrail title 'Nice try, Goblin.'",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] guardrail shows DELETE /2.0/files/demo-012",
+      "ok": true,
+      "detail": "BLOCKED | Nice try, Goblin. |  | The Sprites Box Connector gateway refused the DELETE. |  | REQUEST | DELETE /2.0/files/demo-012 | receipt_emart_2026-12-07 (1).json | AUTHORIZATION HEADER | none — 0 t"
+    },
+    {
+      "name": "[mobile] guardrail shows zero-token proof",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] guardrail shows 403 blocked + file untouched",
+      "ok": true,
+      "detail": "BLOCKED | Nice try, Goblin. |  | The Sprites Box Connector gateway refused the DELETE. |  | REQUEST | DELETE /2.0/files/demo-012 | receipt_emart_2026-12-07 (1).json | AUTHORIZATION HEADER | none — 0 tokens on the Sprite "
+    },
+    {
+      "name": "[mobile] guardrail sim note visible in demo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] mascot is in blocked mood",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] speech bubble says NOPE",
+      "ok": true,
+      "detail": "NOPE! The gateway blocked that DELETE. Tidy, never destroy."
+    },
+    {
+      "name": "[mobile] no horizontal overflow (guardrail)",
+      "ok": true,
+      "detail": "{\"vw\": 390, \"clientWidth\": 390, \"scrollWidth\": 390, \"bodyScrollWidth\": 390, \"offenderCount\": 0, \"offenders\": []}"
+    },
+    {
+      "name": "[mobile] KR: scan button label translated",
+      "ok": true,
+      "detail": "어질러진 Box 스캔"
+    },
+    {
+      "name": "[mobile] KR: badge translated",
+      "ok": true,
+      "detail": "DEMO · 샘플 보관함"
+    },
+    {
+      "name": "[mobile] KR: hero title translated",
+      "ok": true,
+      "detail": "Box 폴더가 엉망이어도 괜찮다. 도깨비가 정리하고, 단 한 파일도 지우지 않는다."
+    },
+    {
+      "name": "[mobile] KR: KPI label translated",
+      "ok": true,
+      "detail": "총 지출"
+    },
+    {
+      "name": "[mobile] KR: guardrail title translated",
+      "ok": true,
+      "detail": "아깝다, 도깨비."
+    },
+    {
+      "name": "[mobile] KR: speech bubble translated",
+      "ok": true,
+      "detail": "안 돼! 게이트웨이가 DELETE를 막았다. 정리만, 파괴는 금지."
+    },
+    {
+      "name": "[mobile] KR: tab label translated",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] KR: footer sub translated",
+      "ok": true,
+      "detail": "박스 도깨비 v1.0.0 · 정리만 하고 지우지 않는다"
+    },
+    {
+      "name": "[mobile] no horizontal overflow (korean)",
+      "ok": true,
+      "detail": "{\"vw\": 390, \"clientWidth\": 390, \"scrollWidth\": 390, \"bodyScrollWidth\": 390, \"offenderCount\": 0, \"offenders\": []}"
+    },
+    {
+      "name": "[mobile] no horizontal overflow (korean-guardrail)",
+      "ok": true,
+      "detail": "{\"vw\": 390, \"clientWidth\": 390, \"scrollWidth\": 390, \"bodyScrollWidth\": 390, \"offenderCount\": 0, \"offenders\": []}"
+    },
+    {
+      "name": "[mobile] toggle back to EN restores labels",
+      "ok": true,
+      "detail": "Scan Messy Box"
+    },
+    {
+      "name": "[mobile] console errors == 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] page errors == 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[mobile] failed requests == 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] brand title shows Box Goblin",
+      "ok": true,
+      "detail": "Box Goblin"
+    },
+    {
+      "name": "[desktop] html lang defaults to en",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] badge shows DEMO · Sample Inbox with demo style",
+      "ok": true,
+      "detail": "mode-badge badge-demo"
+    },
+    {
+      "name": "[desktop] action button btn-scan visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] action button btn-organize visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] action button btn-guardrail visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] footer has Sprite + Box Connector line",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] dashboard hidden before scan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] speech bubble greets",
+      "ok": true,
+      "detail": "Ooh, a messy inbox! Tap “Scan Messy Box”."
+    },
+    {
+      "name": "[desktop] no horizontal overflow (hero)",
+      "ok": true,
+      "detail": "{\"vw\": 1280, \"clientWidth\": 1280, \"scrollWidth\": 1280, \"bodyScrollWidth\": 1280, \"offenderCount\": 0, \"offenders\": []}"
+    },
+    {
+      "name": "[desktop] KPI Total Spend ₩281,700 + $129.99",
+      "ok": true,
+      "detail": "₩281,700 + $129.99"
+    },
+    {
+      "name": "[desktop] KPI Expiring Soon = 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] KPI Duplicates = 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] KPI Proposed Folders = 5",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] receipt tab active with 5 rows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] receipts include starbucks + coupang",
+      "ok": true,
+      "detail": "['receipt_starbucks_2026-12-25.txt', 'receipt_baemin_2026-12-22.txt', 'receipt_coupang_2026-12-18.txt', 'receipt_emart_2026-12-07.json', 'receipt_amazon_2026-11-24.txt']"
+    },
+    {
+      "name": "[desktop] mascot is happy after scan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] no horizontal overflow (dashboard)",
+      "ok": true,
+      "detail": "{\"vw\": 1280, \"clientWidth\": 1280, \"scrollWidth\": 1280, \"bodyScrollWidth\": 1280, \"offenderCount\": 0, \"offenders\": []}"
+    },
+    {
+      "name": "[desktop] warranties tab has 4 rows, expired LG first",
+      "ok": true,
+      "detail": "['warranty_lg_aircon_expired.txt', 'warranty_samsung_tv_expires_2027-01-09.md', 'warranty_dyson_vacuum_12months.txt', 'warranty_apple_macbook_2026-08-10.txt']"
+    },
+    {
+      "name": "[desktop] warranty chips show expired 40d + 12d left",
+      "ok": true,
+      "detail": "warranty_lg_aircon_expired.txt | LG전자 (LG Electronics) · 휘센 벽걸이 에어컨 10평 | 2026-11-18 | bought 2025-11-23 | 🔴 expired 40d ago | Goblin_Sorted/2025/Warranties | warranty_samsung_tv_expires_2027-01-09.md | 삼성전자 (Samsung) · "
+    },
+    {
+      "name": "[desktop] duplicates tab shows copy-of originals",
+      "ok": true,
+      "detail": "receipt_emart_2026-12-07 (1).json | copy of receipt_emart_2026-12-07.json | 165 B | JSON | 👯 duplicate | Goblin_Sorted/Review_Duplicates | receipt_starbucks_2026-12-25_copy.txt | copy of receipt_starbucks_2026-12-25.txt "
+    },
+    {
+      "name": "[desktop] review tab flags oversized zip + screenshot",
+      "ok": true,
+      "detail": "family_trip_video_final.zip | over 50 MiB — Box upload cap | 411.9 MB | ZIP | 🐘 oversized | Goblin_Sorted/Review_Duplicates | IMG_20261226_0042.png | unrecognized file — human review | 2.4 MB | PNG | 👀 needs review | Gob"
+    },
+    {
+      "name": "[desktop] manuals tab shows 2 manuals",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] report preview shows markdown dossier",
+      "ok": true,
+      "detail": "# 🧾 Box Goblin Dossier — 영수증·보증서 대청소 보고서\n\n> **Mode / 모드:** `demo` · **Source / 출처:** `demo` (folder `0`)\n> **Generated /"
+    },
+    {
+      "name": "[desktop] report has download links for both files",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] no horizontal overflow (report)",
+      "ok": true,
+      "detail": "{\"vw\": 1280, \"clientWidth\": 1280, \"scrollWidth\": 1280, \"bodyScrollWidth\": 1280, \"offenderCount\": 0, \"offenders\": []}"
+    },
+    {
+      "name": "[desktop] JSON report view shows ledger",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] organize log lists Goblin_Sorted paths",
+      "ok": true,
+      "detail": "🗂️ Organize Log | DEMO · simulated |  | Demo mode — folder creation and uploads are simulated. Connect a Box account for real Goblin_Sorted folders and report uploads. |  | CREATED FOLDERS | Goblin_So"
+    },
+    {
+      "name": "[desktop] organize log shows simulated folders + uploads",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] organize mode chip is DEMO · simulated",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] no horizontal overflow (organize)",
+      "ok": true,
+      "detail": "{\"vw\": 1280, \"clientWidth\": 1280, \"scrollWidth\": 1280, \"bodyScrollWidth\": 1280, \"offenderCount\": 0, \"offenders\": []}"
+    },
+    {
+      "name": "[desktop] guardrail stamp says BLOCKED",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] guardrail title 'Nice try, Goblin.'",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] guardrail shows DELETE /2.0/files/demo-012",
+      "ok": true,
+      "detail": "BLOCKED | Nice try, Goblin. |  | The Sprites Box Connector gateway refused the DELETE. |  | REQUEST | DELETE /2.0/files/demo-012 | receipt_emart_2026-12-07 (1).json | AUTHORIZATION HEADER | none — 0 t"
+    },
+    {
+      "name": "[desktop] guardrail shows zero-token proof",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] guardrail shows 403 blocked + file untouched",
+      "ok": true,
+      "detail": "BLOCKED | Nice try, Goblin. |  | The Sprites Box Connector gateway refused the DELETE. |  | REQUEST | DELETE /2.0/files/demo-012 | receipt_emart_2026-12-07 (1).json | AUTHORIZATION HEADER | none — 0 tokens on the Sprite "
+    },
+    {
+      "name": "[desktop] guardrail sim note visible in demo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] mascot is in blocked mood",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] speech bubble says NOPE",
+      "ok": true,
+      "detail": "NOPE! The gateway blocked that DELETE. Tidy, never destroy."
+    },
+    {
+      "name": "[desktop] no horizontal overflow (guardrail)",
+      "ok": true,
+      "detail": "{\"vw\": 1280, \"clientWidth\": 1280, \"scrollWidth\": 1280, \"bodyScrollWidth\": 1280, \"offenderCount\": 0, \"offenders\": []}"
+    },
+    {
+      "name": "[desktop] KR: scan button label translated",
+      "ok": true,
+      "detail": "어질러진 Box 스캔"
+    },
+    {
+      "name": "[desktop] KR: badge translated",
+      "ok": true,
+      "detail": "DEMO · 샘플 보관함"
+    },
+    {
+      "name": "[desktop] KR: hero title translated",
+      "ok": true,
+      "detail": "Box 폴더가 엉망이어도 괜찮다. 도깨비가 정리하고, 단 한 파일도 지우지 않는다."
+    },
+    {
+      "name": "[desktop] KR: KPI label translated",
+      "ok": true,
+      "detail": "총 지출"
+    },
+    {
+      "name": "[desktop] KR: guardrail title translated",
+      "ok": true,
+      "detail": "아깝다, 도깨비."
+    },
+    {
+      "name": "[desktop] KR: speech bubble translated",
+      "ok": true,
+      "detail": "안 돼! 게이트웨이가 DELETE를 막았다. 정리만, 파괴는 금지."
+    },
+    {
+      "name": "[desktop] KR: tab label translated",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] KR: footer sub translated",
+      "ok": true,
+      "detail": "박스 도깨비 v1.0.0 · 정리만 하고 지우지 않는다"
+    },
+    {
+      "name": "[desktop] no horizontal overflow (korean)",
+      "ok": true,
+      "detail": "{\"vw\": 1280, \"clientWidth\": 1280, \"scrollWidth\": 1280, \"bodyScrollWidth\": 1280, \"offenderCount\": 0, \"offenders\": []}"
+    },
+    {
+      "name": "[desktop] no horizontal overflow (korean-guardrail)",
+      "ok": true,
+      "detail": "{\"vw\": 1280, \"clientWidth\": 1280, \"scrollWidth\": 1280, \"bodyScrollWidth\": 1280, \"offenderCount\": 0, \"offenders\": []}"
+    },
+    {
+      "name": "[desktop] toggle back to EN restores labels",
+      "ok": true,
+      "detail": "Scan Messy Box"
+    },
+    {
+      "name": "[desktop] console errors == 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] page errors == 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[desktop] failed requests == 0",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "metrics": {
+    "health": {
+      "ok": true,
+      "service": "box-receipt-warranty-goblin",
+      "version": "1.0.0",
+      "mode": "demo",
+      "last_scan_mode": null,
+      "connector": "box",
+      "connector_status": "unavailable",
+      "connector_how": null,
+      "connector_detail": "sprite-env not found (outside a Sprite)",
+      "gateway_found": false,
+      "folder_id": "0",
+      "token_in_sprite": false,
+      "env_token_keys_found": 0,
+      "env_token_keys": [],
+      "as_of": "2026-12-28",
+      "time": "2026-12-28T12:17:12Z"
+    },
+    "inbox_count": 15,
+    "scan_summary": {
+      "as_of": "2026-12-28",
+      "total_items": 15,
+      "counts": {
+        "Receipts": 5,
+        "Warranties": 4,
+        "Manuals": 2,
+        "Duplicates": 2,
+        "Review": 2
+      },
+      "status_counts": {
+        "expiring_soon": 2,
+        "expired": 1,
+        "ok": 9,
+        "duplicate": 2,
+        "oversized": 1
+      },
+      "spend": {
+        "KRW": 281700,
+        "USD": 129.99
+      },
+      "spend_by_category": {
+        "Receipts": {
+          "KRW": 281700,
+          "USD": 129.99
+        }
+      },
+      "expiring_soon": 2,
+      "expired": 1,
+      "duplicates": 2,
+      "oversized": 1,
+      "bytes_reclaimable": 431882520,
+      "bytes_reclaimable_human": "411.9 MB",
+      "proposed_folders": [
+        "Goblin_Sorted/2025/Warranties",
+        "Goblin_Sorted/2026/Receipts",
+        "Goblin_Sorted/2026/Warranties",
+        "Goblin_Sorted/Manuals",
+        "Goblin_Sorted/Review_Duplicates"
+      ],
+      "warranty_watchlist": [
+        {
+          "id": "demo-007",
+          "name": "warranty_lg_aircon_expired.txt",
+          "merchant": "LG전자 (LG Electronics)",
+          "warranty_expiry": "2026-11-18",
+          "days_left": -40,
+          "status": "expired"
+        },
+        {
+          "id": "demo-006",
+          "name": "warranty_samsung_tv_expires_2027-01-09.md",
+          "merchant": "삼성전자 (Samsung)",
+          "warranty_expiry": "2027-01-09",
+          "days_left": 12,
+          "status": "expiring_soon"
+        },
+        {
+          "id": "demo-009",
+          "name": "warranty_dyson_vacuum_12months.txt",
+          "merchant": "Dyson",
+          "warranty_expiry": "2027-01-22",
+          "days_left": 25,
+          "status": "expiring_soon"
+        },
+        {
+          "id": "demo-008",
+          "name": "warranty_apple_macbook_2026-08-10.txt",
+          "merchant": "Apple",
+          "warranty_expiry": "2028-08-10",
+          "days_left": 591,
+          "status": "ok"
+        }
+      ]
+    },
+    "organize": {
+      "folders": [
+        "Goblin_Sorted",
+        "Goblin_Sorted/2025",
+        "Goblin_Sorted/2026",
+        "Goblin_Sorted/Manuals",
+        "Goblin_Sorted/Review_Duplicates",
+        "Goblin_Sorted/2025/Warranties",
+        "Goblin_Sorted/2026/Receipts",
+        "Goblin_Sorted/2026/Warranties"
+      ],
+      "uploads": [
+        {
+          "name": "goblin_summary.md",
+          "ok": true,
+          "status": "simulated"
+        },
+        {
+          "name": "goblin_ledger.json",
+          "ok": true,
+          "status": "simulated"
+        }
+      ]
+    },
+    "guardrail": {
+      "mode": "demo",
+      "simulated": true,
+      "gateway_blocked": true,
+      "blocked": true,
+      "file_still_exists": true,
+      "headline": "Blocked by Sprites Gateway",
+      "summary": "DELETE blocked by the Sprites Box Connector gateway — simulated HTTP 403 (demo mode)"
+    },
+    "browser": "160.0.8195.19",
+    "mobile_overflow": {
+      "hero": {
+        "vw": 390,
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "offenderCount": 0,
+        "offenders": []
+      },
+      "dashboard": {
+        "vw": 390,
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "offenderCount": 0,
+        "offenders": []
+      },
+      "report": {
+        "vw": 390,
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "offenderCount": 0,
+        "offenders": []
+      },
+      "organize": {
+        "vw": 390,
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "offenderCount": 0,
+        "offenders": []
+      },
+      "guardrail": {
+        "vw": 390,
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "offenderCount": 0,
+        "offenders": []
+      },
+      "korean": {
+        "vw": 390,
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "offenderCount": 0,
+        "offenders": []
+      },
+      "korean-guardrail": {
+        "vw": 390,
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "offenderCount": 0,
+        "offenders": []
+      }
+    },
+    "mobile_errors": {
+      "console": [],
+      "page": [],
+      "failed_requests": []
+    },
+    "desktop_overflow": {
+      "hero": {
+        "vw": 1280,
+        "clientWidth": 1280,
+        "scrollWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "offenderCount": 0,
+        "offenders": []
+      },
+      "dashboard": {
+        "vw": 1280,
+        "clientWidth": 1280,
+        "scrollWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "offenderCount": 0,
+        "offenders": []
+      },
+      "report": {
+        "vw": 1280,
+        "clientWidth": 1280,
+        "scrollWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "offenderCount": 0,
+        "offenders": []
+      },
+      "organize": {
+        "vw": 1280,
+        "clientWidth": 1280,
+        "scrollWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "offenderCount": 0,
+        "offenders": []
+      },
+      "guardrail": {
+        "vw": 1280,
+        "clientWidth": 1280,
+        "scrollWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "offenderCount": 0,
+        "offenders": []
+      },
+      "korean": {
+        "vw": 1280,
+        "clientWidth": 1280,
+        "scrollWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "offenderCount": 0,
+        "offenders": []
+      },
+      "korean-guardrail": {
+        "vw": 1280,
+        "clientWidth": 1280,
+        "scrollWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "offenderCount": 0,
+        "offenders": []
+      }
+    },
+    "desktop_errors": {
+      "console": [],
+      "page": [],
+      "failed_requests": []
+    }
+  },
+  "screenshots": [
+    "01-hero-mobile.png",
+    "02-dashboard-desktop.png",
+    "03-dashboard-mobile.png",
+    "04-guardrail-desktop.png",
+    "04b-mascot-blocked-desktop.png",
+    "05-guardrail-mobile.png",
+    "05b-mascot-blocked-mobile.png",
+    "06-report-desktop.png",
+    "07-report-mobile.png",
+    "08-korean-desktop.png",
+    "08b-korean-guardrail-desktop.png",
+    "09-korean-mobile.png",
+    "09b-korean-guardrail-mobile.png",
+    "10-organize-desktop.png",
+    "10-organize-mobile.png",
+    "11-hero-desktop.png",
+    "12-fullpage-desktop.png"
+  ]
+}
